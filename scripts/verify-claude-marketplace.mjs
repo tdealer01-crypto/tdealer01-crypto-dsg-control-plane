@@ -11,6 +11,7 @@ const expected = [
   'pr-body-helper',
   'dsg-governance',
   'compliance-ising-z3',
+  'dsg-local-verification',
 ];
 const catalogPath = path.join(root, '.claude-plugin', 'marketplace.json');
 const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));

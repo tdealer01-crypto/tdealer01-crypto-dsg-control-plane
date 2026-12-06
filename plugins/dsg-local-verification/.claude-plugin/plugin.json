@@ -1,0 +1,9 @@
+{
+  "name": "dsg-local-verification",
+  "version": "0.1.0",
+  "description": "Local invariant modelling and evidence review with bundled Python CLI source; requires separately installed Z3.",
+  "author": {
+    "name": "DSG ONE / ProofGate"
+  },
+  "license": "Apache-2.0"
+}
