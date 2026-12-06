@@ -1,0 +1,32 @@
+# Example: copy to .github/workflows/dsg-verification.yml after reviewing.
+# Vendor the reviewed toolkit into tools/dsg-verifier/ and commit it.
+name: DSG local invariant verification
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local solver dependency
+        run: python -m pip install 'z3-solver==4.13.3.0'
+      - name: Verify toolkit regression tests
+        working-directory: tools/dsg-verifier
+        run: python -m unittest discover -s tests -v
+      - name: Check project model
+        env:
+          PYTHONPATH: tools/dsg-verifier
+        run: python -m dsg_verify check verification/protocol.json --git-root . --output dsg-evidence.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dsg-evidence
+          path: dsg-evidence.json
+          if-no-files-found: warn

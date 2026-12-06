@@ -104,7 +104,7 @@
     {
       "name": "compliance-ising-z3",
       "source": "./plugins/compliance-ising-z3",
-      "description": "Deterministic QUBO/Ising policy-optimization and Z3/SMT-style formal constraint verification, bundled locally from the tdealer01-crypto/Compliance-ising-z3-Deterministic- engine. Includes a z3-compliance-review skill, a compliance-agent subagent, and reference build/test scripts. Constraint checks are Z3/SMT-style in native Kotlin (no external Z3 process).",
+      "description": "Policy optimization and SMT-style constraint reasoning skills and reference scripts; underlying Kotlin engine is separate, not bundled. No external Z3 process is included.",
       "version": "3.0.0",
       "author": {
         "name": "DSG ONE / ProofGate"
@@ -119,6 +119,23 @@
         "deterministic",
         "simulation",
         "audit"
+      ]
+    },
+    {
+      "name": "dsg-local-verification",
+      "source": "./plugins/dsg-local-verification",
+      "description": "Standalone Python CLI and local Z3 invariant verifier for external projects. Includes model examples, regression tests and a CI template. Requires Python and separately installed Z3; no DSG server or credentials.",
+      "version": "0.1.0",
+      "author": {
+        "name": "DSG ONE / ProofGate"
+      },
+      "category": "testing",
+      "keywords": [
+        "z3",
+        "smt",
+        "formal-verification",
+        "evidence",
+        "standalone"
       ]
     }
   ]
