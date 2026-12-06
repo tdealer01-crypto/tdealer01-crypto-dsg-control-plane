@@ -1,0 +1,56 @@
+{
+  "schema": "dsg.invariants.v1",
+  "variables": {
+    "received": "Int",
+    "sent": "Int",
+    "next_bytes": "Int",
+    "post_sent": "Int"
+  },
+  "assumptions": [
+    [
+      ">=",
+      "received",
+      0
+    ],
+    [
+      ">=",
+      "sent",
+      0
+    ],
+    [
+      ">=",
+      "next_bytes",
+      0
+    ],
+    [
+      "<=",
+      "sent",
+      "received"
+    ],
+    [
+      "=",
+      "post_sent",
+      [
+        "+",
+        "sent",
+        "next_bytes"
+      ]
+    ],
+    [
+      "<=",
+      "next_bytes",
+      [
+        "-",
+        "received",
+        "sent"
+      ]
+    ]
+  ],
+  "properties": {
+    "budget_preserved": [
+      "<=",
+      "post_sent",
+      "received"
+    ]
+  }
+}
